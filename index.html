@@ -1,0 +1,2289 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuJD-NddcLbcaap_utAGs0yXcuVjaDFOUZn9SC1Cjs9h9jLrtGAiaiHDPq7e7H3tkZOg/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_CHE_0015 = [
+    {
+        question: "A functional group combining a carbonyl and a hydroxyl group is fundamentally recognized by its distinct characteristic as an organic acid. Which of the following statements accurately reflects its structural and electronic nature based on this combination?",
+        options: [
+            "The carbon atom is sp hybridized, allowing for linear geometry in the group.",
+            "The hydroxyl oxygen's lone pair remains localized, contributing to the group's stability.",
+            "The carbon atom is sp² hybridized, facilitating a planar arrangement within the group.",
+            "The carbonyl group solely dictates the electrophilicity of the carbon, uninfluenced by the hydroxyl component."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that the carboxyl group is planar, with bond angles close to 120°, and the carbon atom is sp² hybridized. This hybridization and geometry are a direct consequence of the combination of carbonyl and hydroxyl, as the sp2 hybridization allows for resonance stabilization involving the hydroxyl oxygen's lone pair."
+    },
+    {
+        question: "Considering the systematic naming conventions for carboxylic acids, what structural characteristic in a simple aliphatic monocarboxylic acid dictates the replacement of '-e' from the corresponding alkane with '-oic acid'?",
+        options: [
+            "The presence of an alkyl group exclusively.",
+            "The number of carbon atoms in the longest chain, including the carboxyl carbon.",
+            "The absence of any branching in the carbon skeleton.",
+            "The attachment of the carboxyl group to an aryl moiety."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that for IUPAC names of aliphatic monocarboxylic acids, the '-e' of the corresponding alkane is replaced with '-oic acid', and for branched acids, the carbon chain is numbered starting from the carboxyl carbon, implying the carboxyl carbon is part of the parent chain."
+    },
+    {
+        question: "An organic compound demonstrates chain isomerism. What must be true about its structure if it is a carboxylic acid?",
+        options: [
+            "It must possess a cyclic structure.",
+            "It must contain at least one double bond.",
+            "Its carbon skeleton must differ in arrangement.",
+            "It must have only three carbon atoms."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that chain isomerism is exhibited by carboxylic acids with four or more carbon atoms, and it involves differences in the arrangement of the carbon skeleton, as exemplified by butyric acid and isobutyric acid."
+    },
+    {
+        question: "A specific carboxylic acid derivative lacks a carbonyl group yet is explicitly listed among key derivatives. This derivative is characterized by a carbon atom bonded to three heteroatoms, maintaining a consistent oxidation state during inter-conversion. Identify this derivative.",
+        options: [
+            "Anhydride",
+            "Ester",
+            "Nitrile",
+            "Amide"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that most carboxylic acid derivatives, *except nitriles*, contain a carbonyl group. Nitriles (R-C≡N) are explicitly listed as key derivatives and contain a carbon atom bonded to three heteroatoms (one C and one N via triple bond, but in the context of derivatives, it means carbon attached to nitrogen, where nitrogen is a heteroatom, forming C≡N), maintaining the same oxidation state during inter-conversion."
+    },
+    {
+        question: "The conversion of an alkyl side chain on a benzene ring to a carboxyl group requires specific conditions. What is a crucial aspect of the reagent choice for this transformation?",
+        options: [
+            "It must be a strong reducing agent to remove hydrogens.",
+            "It must selectively oxidize the alkyl chain without affecting the aromatic ring.",
+            "It must introduce a halogen atom into the ring structure.",
+            "It must promote decarboxylation of the alkyl chain."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that oxidation of alkyl benzenes uses alkaline permanganate, which oxidizes the alkyl side chains to a carboxyl group while the aromatic ring remains stable. This implies the selective oxidation of the alkyl chain."
+    },
+    {
+        question: "When considering the acidity of carboxylic acids compared to alcohols, a key factor is electron withdrawal. What structural feature is primarily responsible for this enhanced acidity in carboxylic acids?",
+        options: [
+            "The greater electronegativity of the alkyl group.",
+            "The steric hindrance around the hydroxyl group.",
+            "The resonance stabilization of the conjugate base.",
+            "The electron-donating effect of the hydroxyl oxygen."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that carboxylic acids are more acidic than alcohols due to electron withdrawal by the carbonyl group, which makes the O-H bond more polar. However, the *primary* reason for enhanced acidity (beyond O-H polarity) in the context of the conjugate base stability is the resonance stabilization of the carboxylate anion, which is a conceptual step beyond just 'electron withdrawal' by carbonyl as the direct cause of acidity *difference* from alcohols. The text implies the electron withdrawal makes O-H more polar, leading to easier proton donation, and the stability of the resulting carboxylate ion is key, which is achieved through resonance. The question asks about 'enhanced acidity' – stability of conjugate base is critical here. While the text states 'electron withdrawal by carbonyl makes O-H bond more polar', the fundamental reason for *greater* acidity compared to alcohols also hinges on the resonance stabilization of the carboxylate anion, which is a consequence of the carbonyl group's presence. Without explicitly stating resonance stabilization for the conjugate base, the text does mention resonance influencing bond lengths, angles, acidity, and reactivity of the carboxyl group, implying its role in acidity."
+    },
+    {
+        question: "A student attempts to convert an ester back to its parent carboxylic acid. What general reaction type, as described for carboxylic acid derivatives, would be most effective for this transformation?",
+        options: [
+            "Reduction with lithium aluminum hydride.",
+            "Dehydration using phosphorous pentaoxide.",
+            "Hydrolysis under acidic or basic conditions.",
+            "Decarboxylation with soda lime."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that carboxylic acid derivatives (including esters) can be converted back to carboxylic acids via simple acidic or basic hydrolysis."
+    },
+    {
+        question: "What common structural feature is shared by both a carbonyl group (C=O) and a carboxyl group (-COOH)?",
+        options: [
+            "Both contain a hydroxyl moiety.",
+            "Both involve a carbon atom double-bonded to an oxygen atom.",
+            "Both are characteristic of compounds that are inherently basic.",
+            "Both are typically sp hybridized carbon centers."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that a carboxyl group is a combination of a carbonyl group (C=O) and a hydroxyl group (-OH). Therefore, both the carbonyl group itself and the carboxyl group contain a carbon double-bonded to an oxygen atom."
+    },
+    {
+        question: "When preparing amides from carboxylic acids, an intermediate ammonium salt is formed. What subsequent step is necessary to yield the final amide product?",
+        options: [
+            "Oxidation",
+            "Reduction",
+            "Dehydration",
+            "Esterification"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that carboxylic acids react with ammonia to form an ammonium salt, which dehydrates upon heating to yield an amide. Dehydration is the removal of water."
+    },
+    {
+        question: "A specific type of protein, upon enzymatic hydrolysis, yields only amino acid subunits. What classification category does this protein belong to?",
+        options: [
+            "Lipoprotein",
+            "Chromoprotein",
+            "Simple protein",
+            "Phosphoprotein"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that Simple Proteins are made solely of amino acid subunits joined by peptide bonds and yield only amino acids upon hydrolysis by enzymes."
+    },
+    {
+        question: "The common name 'formic acid' is derived from 'formica'. What does this nomenclature suggest about its origin?",
+        options: [
+            "It indicates its sweet taste.",
+            "It refers to its molecular shape.",
+            "It signifies its natural source.",
+            "It describes its ability to form polymers."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that common/trivial names for carboxylic acids are often derived from Latin or Greek words indicating their natural source, with formic acid from 'formica' (ant) as an example."
+    },
+    {
+        question: "Which of the following transformations involves the replacement of a hydroxyl group with a halogen atom?",
+        options: [
+            "Esterification of a carboxylic acid.",
+            "Formation of an acid anhydride.",
+            "Conversion of a carboxylic acid to an acyl halide.",
+            "Hydrolysis of a nitrile to a carboxylic acid."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that in the conversion of carboxylic acids to acyl halides, the -OH group is replaced by -Cl (using thionyl chloride or phosphorous pentachloride)."
+    },
+    {
+        question: "An aromatic dicarboxylic acid can exhibit a type of isomerism related to the arrangement of its carboxyl groups on the benzene ring. Which specific type of isomerism is this?",
+        options: [
+            "Chain isomerism",
+            "Functional group isomerism",
+            "Position isomerism",
+            "Geometric isomerism"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that position isomerism is observed for aromatic and cyclic carboxylic acids, citing dicarboxylic acid isomers of benzene as an example."
+    },
+    {
+        question: "When comparing the electrophilicity of the carbon atom in a carboxyl group versus that in aldehydes and ketones, what is the primary reason for the observed difference?",
+        options: [
+            "The greater steric hindrance in carboxylic acids.",
+            "The absence of a pi bond in the carboxyl group.",
+            "The resonance stabilization within the carboxyl group.",
+            "The inductive effect of the alkyl group."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that the carbon atom of the carboxyl group is less electrophilic than aldehydes and ketones due to resonance stabilization."
+    },
+    {
+        question: "What is the consequence of treating a Grignard reagent with dry carbon dioxide, followed by an acid workup?",
+        options: [
+            "Formation of an alcohol with the same number of carbons.",
+            "Production of an alkane with one less carbon.",
+            "Synthesis of a carboxylic acid with an extended carbon chain.",
+            "Generation of an aldehyde."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that the carbonation of Grignard reagent (R-MgX) with dry CO2 followed by acid workup (H3O+) yields a carboxylic acid (R-COOH), and this reaction extends the carbon chain by one carbon atom."
+    },
+    {
+        question: "The Fischer Esterification process is reversible. What strategic modification to the reaction conditions can be employed to favor product formation, specifically shifting the equilibrium towards the ester?",
+        options: [
+            "Increasing the temperature indefinitely without other changes.",
+            "Using a less concentrated acid catalyst.",
+            "Removing water as it forms or using an excess of one reactant.",
+            "Introducing a strong base to neutralize the catalyst."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that Fischer Esterification is a reversible equilibrium, and the equilibrium can be shifted by using excess reactant or removing water."
+    },
+    {
+        question: "A compound derived from a carboxylic acid by replacing the -OH with an -OR' group is known. What specific reaction type typically achieves this conversion directly from the carboxylic acid?",
+        options: [
+            "Hydrolysis",
+            "Decarboxylation",
+            "Esterification",
+            "Reduction"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that conversion to Esters (Esterification) involves replacing the -OH group with an alkoxy group (-OR'). Fischer Esterification is the specific reaction mentioned for this conversion from carboxylic acids."
+    },
+    {
+        question: "Among the various carboxylic acid derivatives, which one is characterized by its high reactivity and utility in preparing other derivatives?",
+        options: [
+            "Amides",
+            "Esters",
+            "Acid Anhydrides",
+            "Acyl Halides"
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mention in Textbook theory that Acyl halides are highly reactive and useful for preparing other derivatives. In contrast, amides are noted as the least reactive derivatives."
+    },
+    {
+        question: "The oxidation of primary alcohols to carboxylic acids typically proceeds through an intermediate. What functional group characterizes this intermediate?",
+        options: [
+            "Ketone",
+            "Alkene",
+            "Aldehyde",
+            "Ether"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that primary alcohols are oxidized to carboxylic acids using strong oxidizing agents, usually via an aldehyde intermediate."
+    },
+    {
+        question: "Consider a compound with the molecular formula C2H4O2. Which pair of functional group isomers aligns with this formula?",
+        options: [
+            "Propanal and Acetone",
+            "Ethanol and Dimethyl Ether",
+            "Acetic acid and Methyl formate",
+            "Formic acid and Acetaldehyde"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that carboxylic acids and esters with the same molecular formula can be functional group isomers, with acetic acid (CH3COOH) and methyl formate (HCOOCH3) explicitly given as an example for functional group isomerism, both having the molecular formula C2H4O2."
+    },
+    {
+        question: "In the common nomenclature for branched carboxylic acids, substituents are located relative to the carboxyl carbon using specific Greek letters. What does the 'α' (alpha) letter specifically denote?",
+        options: [
+            "The carbon atom farthest from the carboxyl group.",
+            "The first carbon atom directly attached to the carboxyl carbon.",
+            "The carbon atom immediately adjacent to the terminal methyl group.",
+            "A carbon atom bearing a hydroxyl group."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that for branched common names, substituents are located using Greek letters (α, β, γ, δ) relative to the carboxyl carbon. Alpha (α) typically refers to the carbon atom directly adjacent to the functional group (carboxyl carbon in this case)."
+    },
+    {
+        question: "What is the key functional group modification that distinguishes an acid anhydride from its parent carboxylic acid?",
+        options: [
+            "Replacement of -OH with -NH2.",
+            "Replacement of -OH with -OR'.",
+            "Removal of water from two acid molecules.",
+            "Substitution of -OH with a halogen."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that acid anhydrides are formed by a condensation reaction where water is removed from two carboxylic acid molecules."
+    },
+    {
+        question: "The term 'fatty acids' refers to what specific classification of carboxylic acids?",
+        options: [
+            "Aromatic dicarboxylic acids.",
+            "Cyclic monocarboxylic acids.",
+            "Long-chain aliphatic acids.",
+            "Unsaturated acids with multiple double bonds."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that fatty acids are described as 'long-chain aliphatic acids derived from fats/oils' under the classification of aliphatic carboxylic acids."
+    },
+    {
+        question: "A characteristic reaction of carboxylic acids is nucleophilic acyl substitution. Why do these compounds typically undergo this reaction type rather than nucleophilic addition, which is common for aldehydes and ketones?",
+        options: [
+            "The greater steric hindrance around the carbonyl carbon in carboxylic acids.",
+            "The presence of a highly acidic proton on the hydroxyl group.",
+            "The resonance stabilization of the carboxyl group, making the carbon less electrophilic.",
+            "The ability of the carboxyl group to form strong hydrogen bonds."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that typical reactions of carboxylic acids involve nucleophilic acyl substitution, not nucleophilic addition, because the carbon atom of the carboxyl group is less electrophilic than aldehydes and ketones due to resonance stabilization. This resonance stabilization makes it less prone to direct addition and favors substitution where a leaving group (like -OH) can depart."
+    },
+    {
+        question: "What is the primary role of pyridine when used in conjunction with thionyl chloride (SOCl2) for the conversion of carboxylic acids to acyl chlorides?",
+        options: [
+            "To act as a catalyst for the substitution reaction.",
+            "To increase the solubility of the carboxylic acid.",
+            "To neutralize the hydrogen chloride byproduct.",
+            "To oxidize the hydroxyl group to a carbonyl."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that pyridine is often used with SOCl2 to neutralize HCl during the conversion of carboxylic acids to acyl halides."
+    },
+    {
+        question: "A protein contains a non-protein component called a prosthetic group. What category does this protein belong to, and what distinguishes its hydrolysis products?",
+        options: [
+            "Simple protein; yields only amino acids.",
+            "Conjugated protein; yields amino acids and other chemical components.",
+            "Fibrous protein; yields only structural elements.",
+            "Globular protein; yields only basic amino acids."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that Compound (Conjugated) Proteins consist of a simple protein part and a non-protein component (prosthetic group), and they yield amino acids and other chemical components upon hydrolysis."
+    },
+    {
+        question: "How does the IUPAC nomenclature for an amide differ from that of its parent carboxylic acid?",
+        options: [
+            "The suffix '-ic acid' is replaced by '-oate'.",
+            "The suffix '-oic acid' or '-ic acid' is replaced by 'amide'.",
+            "A prefix 'amino-' is added to the acid name.",
+            "The carbon chain numbering starts from the nitrogen atom."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that for amides, the common name '-ic acid' or IUPAC name '-oic acid' is replaced with 'amide'."
+    },
+    {
+        question: "What structural characteristic allows for the classification of a carboxylic acid as 'monocarboxylic'?",
+        options: [
+            "The presence of a single alkyl group.",
+            "Its ability to form a single hydrogen bond.",
+            "The existence of only one carboxyl functional group.",
+            "Its derivation from a single natural source."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that monocarboxylic acids are classified as 'containing one carboxyl functional group'."
+    },
+    {
+        question: "The reduction of carboxylic acids to primary alcohols requires a specific, strong reducing agent. Which reagent is exclusively mentioned for this transformation?",
+        options: [
+            "Sodium borohydride (NaBH4)",
+            "Lithium aluminum hydride (LiAlH4)",
+            "Hydrogen gas with a palladium catalyst",
+            "Zinc amalgam (Zn(Hg)) with HCl"
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that carboxylic acids are reduced to primary alcohols using lithium aluminum hydride (LiAlH4) in ether, followed by aqueous workup."
+    },
+    {
+        question: "A specific oxidation reaction involves manganese-containing compounds, followed by acidification. This method targets alkyl side chains on aromatic rings. What is the fate of the alkyl chain, and what is the outcome for the aromatic ring?",
+        options: [
+            "Alkyl chain is reduced; aromatic ring is also reduced.",
+            "Alkyl chain is oxidized to a carboxyl group; aromatic ring remains stable.",
+            "Alkyl chain is oxidized to an alcohol; aromatic ring is hydroxylated.",
+            "Alkyl chain is cleaved entirely; aromatic ring forms a phenol."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that oxidation of alkyl benzenes uses alkaline permanganate (KMnO4, OH-) followed by acidification (H3O+), where alkyl side chains on a benzene ring are oxidized to a carboxyl group, and the aromatic ring remains stable."
+    },
+    {
+        question: "Which statement accurately describes the relationship between the structure of the carboxyl group and the delocalization of electrons?",
+        options: [
+            "The hydroxyl oxygen's lone pair is isolated, preventing resonance effects.",
+            "The carbonyl oxygen's lone pair donates electrons to the hydroxyl group.",
+            "The hydroxyl oxygen's lone pair can delocalize with the carbonyl pi system.",
+            "Electron delocalization only occurs in the conjugate base, not the acid itself."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that the hydroxyl oxygen's lone pair can delocalize with the carbonyl pi system through resonance, influencing bond lengths, angles, acidity, and reactivity."
+    },
+    {
+        question: "When naming nitriles using IUPAC conventions, what suffix is appended to the alkane name?",
+        options: [
+            "'-onitrile'",
+            "'-oic acid'",
+            "'-yl nitrile'",
+            "'-amide'"
+        ],
+        correctAnswer: 0,
+        reasoning: "It's mention in Textbook theory that for IUPAC nomenclature of nitriles, the alkane name is followed by '-nitrile' (e.g., ethanenitrile)."
+    },
+    {
+        question: "Proteins are described as complex biomolecules composed of approximately 20 different subunits. What are these fundamental subunits?",
+        options: [
+            "Nucleotides",
+            "Monosaccharides",
+            "Fatty acids",
+            "Amino acids"
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mention in Textbook theory that proteins are composed of ~20 different amino acids, which combine in various sequences and numbers."
+    },
+    {
+        question: "Decarboxylation is a reaction that removes a specific molecule from a carboxylic acid. What is the identity of this removed molecule, and what is a key outcome for the carbon skeleton of the product?",
+        options: [
+            "Water; the carbon skeleton remains unchanged.",
+            "Hydrogen; an alkene is formed.",
+            "Carbon dioxide; the alkane product has one less carbon atom.",
+            "Oxygen; an aldehyde is formed."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that decarboxylation is the removal of carbon dioxide (CO2) from a carboxylic acid, and it yields an alkane with one less carbon atom than the parent carboxylic acid."
+    },
+    {
+        question: "What is the common name origin for acetic acid?",
+        options: [
+            "From Greek for 'sour'",
+            "From Latin for 'butter'",
+            "From Latin for 'vinegar'",
+            "From Greek for 'ant'"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that acetic acid's common name comes from 'acetum' (vinegar)."
+    },
+    {
+        question: "If a cyclic carboxylic acid is named, how is the presence of the carboxyl group indicated in its IUPAC name?",
+        options: [
+            "By adding '-oic acid' directly to the cycloalkane name.",
+            "By replacing the '-e' of the cycloalkane with '-oic acid'.",
+            "By adding '-carboxylic acid' as a suffix to the cycloalkane name.",
+            "By using the prefix 'carboxy-' before the cycloalkane name."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that for cyclic acids, the suffix '-carboxylic acid' is added to the cycloalkane name (e.g., cyclohexanecarboxylic acid)."
+    },
+    {
+        question: "Consider the conversion of a carboxylic acid to an amide. This process conceptually involves the replacement of what specific part of the carboxylic acid?",
+        options: [
+            "The carbonyl oxygen with a nitrogen atom.",
+            "The hydroxyl oxygen with a nitrogen atom.",
+            "The entire carboxyl group with an amino group.",
+            "The -OH group with an -NH2 group."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mention in Textbook theory that in the conversion to amides, the -OH group is replaced by an -NH2 group."
+    },
+    {
+        question: "Which statement best characterizes the overall change in oxidation state of the carbon atom bonded to three heteroatoms during the inter-conversion between carboxylic acids and their derivatives, excluding nitriles?",
+        options: [
+            "It always decreases upon conversion to a derivative.",
+            "It always increases upon conversion to a derivative.",
+            "It remains the same during inter-conversion.",
+            "It varies unpredictably based on the derivative formed."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that the carbon atom bonded to three heteroatoms in these derivatives (and the carboxylic acid) maintains the same oxidation state during inter-conversion. Nitriles are mentioned as an exception in the context of not having a carbonyl group, but the general statement applies to the interconversion among the derivatives that do have a carbonyl (acid halides, esters, anhydrides, amides) and the parent acid."
+    },
+    {
+        question: "What class of protein includes components like DNA or RNA as their non-protein part?",
+        options: [
+            "Lipoproteins",
+            "Phosphoproteins",
+            "Nucleoproteins",
+            "Glycoproteins"
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that nucleoproteins are a type of conjugated protein where the prosthetic group is DNA or RNA."
+    },
+    {
+        question: "The hydrolysis of nitriles to carboxylic acids can be facilitated by specific conditions. What are these conditions?",
+        options: [
+            "Only strong oxidizing agents.",
+            "Only reducing agents in acidic conditions.",
+            "Either acidic or basic conditions.",
+            "Dry conditions without water."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that nitriles can be hydrolyzed under acidic (H+/H2SO4) or basic (NaOH) conditions to yield carboxylic acids."
+    },
+    {
+        question: "A student aims to synthesize propanoic anhydride from propanoic acid. What type of reagent is essential for this conversion?",
+        options: [
+            "An oxidizing agent like KMnO4.",
+            "A reducing agent like LiAlH4.",
+            "A dehydrating agent like P2O5.",
+            "A halogenating agent like PCl5."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that for the conversion to acid anhydrides, dehydration agents like phosphorous pentaoxide (P2O5) are used, as it's a condensation reaction where water is removed."
+    },
+    {
+        question: "What is the simplest organic carboxylic acid, and what is its common name?",
+        options: [
+            "Ethanoic acid, also known as acetic acid.",
+            "Methanoic acid, also known as formic acid.",
+            "Butanoic acid, also known as butyric acid.",
+            "Propenoic acid, also known as acrylic acid."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that the simplest organic carboxylic acid is formic acid (HCOOH), which corresponds to methanoic acid in IUPAC nomenclature."
+    },
+    {
+        question: "Which characteristic differentiates albumins from conjugated proteins?",
+        options: [
+            "Albumins are insoluble in water, while conjugated proteins are soluble.",
+            "Albumins are generally heat-stable, whereas conjugated proteins are not.",
+            "Albumins yield only amino acids upon hydrolysis, unlike conjugated proteins.",
+            "Albumins always contain sulphur and phosphorus, which conjugated proteins lack."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that albumins are examples of simple proteins, which yield only amino acids upon hydrolysis. Conjugated proteins, however, yield amino acids and other chemical components due to their prosthetic groups. Albumins are also mentioned as water-soluble and coagulate when heated, not insoluble or heat-stable."
+    },
+    {
+        question: "In the IUPAC naming of branched aliphatic monocarboxylic acids, where does the numbering of the carbon chain commence?",
+        options: [
+            "From the carbon atom furthest from the carboxyl group.",
+            "From the carboxyl carbon itself.",
+            "From the carbon atom bearing the largest substituent.",
+            "From the α-carbon atom."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that for branched acids, the carbon chain is numbered starting from the carboxyl carbon in IUPAC nomenclature."
+    },
+    {
+        question: "Which of the following describes a compound where the carboxyl group is directly attached to an aryl group?",
+        options: [
+            "An aliphatic carboxylic acid.",
+            "A fatty acid.",
+            "An aromatic carboxylic acid.",
+            "A dicarboxylic acid."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that aromatic carboxylic acids are classified as having a carboxyl group attached to an aryl group."
+    },
+    {
+        question: "A carboxylic acid derivative is commonly named by replacing '-ic acid' (common) or '-oic acid' (IUPAC) with '-yl halide'. Identify this derivative.",
+        options: [
+            "An ester",
+            "An amide",
+            "An acid anhydride",
+            "An acid halide"
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mention in Textbook theory that for acid halides, the nomenclature involves replacing '-ic acid' (common) or '-oic acid' (IUPAC) with '-yl halide'."
+    },
+    {
+        question: "What is the critical distinction between a mono- and a dicarboxylic acid?",
+        options: [
+            "The length of the carbon chain.",
+            "The presence or absence of a double bond.",
+            "The number of carboxyl functional groups.",
+            "Whether the carbon chain is branched or unbranched."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that mono/dicarboxylic acids are classified based on 'containing one or two carboxyl functional groups, respectively'."
+    },
+    {
+        question: "What specific reagent mixture is utilized for the decarboxylation of a carboxylic acid's sodium salt?",
+        options: [
+            "Lithium aluminum hydride in ether.",
+            "Acidified permanganate solution.",
+            "Thionyl chloride and pyridine.",
+            "Soda lime (NaOH and CaO)."
+        ],
+        correctAnswer: 3,
+        reasoning: "It's mention in Textbook theory that decarboxylation occurs when the sodium salt of a carboxylic acid is heated with soda lime (a dry mixture of NaOH and CaO)."
+    },
+    {
+        question: "The oxidation of aldehydes to carboxylic acids maintains a specific characteristic regarding the carbon skeleton. What is this characteristic?",
+        options: [
+            "The number of carbons decreases by one.",
+            "The number of carbons remains the same.",
+            "The carbon chain undergoes cyclization.",
+            "A new carbon-carbon bond is formed."
+        ],
+        correctAnswer: 1,
+        reasoning: "It's mention in Textbook theory that in the oxidation of aldehydes to carboxylic acids, the resulting carboxylic acid has the same number of carbon atoms."
+    },
+    {
+        question: "What is the defining structural feature common to almost all carboxylic acid derivatives, with one notable exception?",
+        options: [
+            "A hydroxyl group.",
+            "A carbon-carbon double bond.",
+            "A carbonyl group.",
+            "An amino group."
+        ],
+        correctAnswer: 2,
+        reasoning: "It's mention in Textbook theory that 'Most derivatives, except nitriles, contain a carbonyl group.' This implies the carbonyl group is a defining common feature for most of them."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Chemistry ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-CHE-0015';
+let quizData = quizData_WCW_CHE_0015;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-CHE-0015', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-CHE-0015', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-CHE-0015', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_CHE_0015;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_CHE_0015;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_CHE_0015[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_CHE_0015.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
